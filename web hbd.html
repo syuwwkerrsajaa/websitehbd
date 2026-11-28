@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ruruuuuuww 💖✨</title>
+    <!-- Tailwind CSS untuk tata letak responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Quicksand untuk gaya imut, Caveat untuk tulisan tangan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           PALET WARNA & PENGATURAN DASAR
+           ===================================================================== */
+        :root {
+            --pink-bg-1: #ffe4ec;
+            --pink-bg-2: #ffc2d4;
+            --pink-bg-3: #ffb3c6;
+            --rose-accent: #ff4d79;
+            --deep-berry: #590d22;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 50%, var(--pink-bg-3) 100%);
+            color: var(--deep-berry);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-cute {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Efek Glassmorphism Lembut */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 50px rgba(255, 105, 145, 0.25),
+                        inset 0 0 20px rgba(255, 240, 245, 0.8);
+        }
+
+        /* =====================================================================
+           ANIMASI PARTIKEL LATAR & KONFETI EMOJI
+           ===================================================================== */
+        .bg-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
+
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 70;
+            font-size: 1.65rem;
+            animation: burstOut 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); }
+        }
+
+        /* =====================================================================
+           ANIMASI LAYAR SAMBUTAN & KARAKTER KUCING
+           ===================================================================== */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.68) translateY(30px); }
+            70% { opacity: 1; transform: scale(1.03) translateY(-5px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .cat-eye {
+            transform-origin: center;
+            animation: blink 4s infinite;
+        }
+
+        @keyframes blushPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .cat-blush {
+            transform-origin: center;
+            animation: blushPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-2deg) scale(1.02); }
+            50% { transform: rotate(2deg) scale(1.02); }
+            75% { transform: rotate(-1deg) scale(1.01); }
+        }
+
+        .animate-wiggle {
+            animation: wiggle 0.45s ease-in-out;
+        }
+
+        /* Tombol Utama Beranimasi Lembut */
+        .btn-cute {
+            background: linear-gradient(135deg, #ff7597 0%, #ff4d79 100%);
+            box-shadow: 0 8px 22px rgba(255, 77, 121, 0.38),
+                        inset 0 2px 4px rgba(255, 255, 255, 0.5);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .btn-cute:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 26px rgba(255, 77, 121, 0.48);
+        }
+
+        .btn-cute:active {
+            transform: translateY(2px) scale(0.96);
+        }
+
+        /* Transisi Keluar Layar Sambutan (Fade Out & Slide Up) */
+        .welcome-exit {
+            opacity: 0 !important;
+            transform: translateY(-45px) scale(0.96) !important;
+            pointer-events: none !important;
+        }
+
+        /* Transisi Masuk Konten Utama */
+        .main-enter {
+            animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(35px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =====================================================================
+           BAGIAN 1: STYLING AMPLOP DIGITAL & KERTAS SURAT
+           ===================================================================== */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+
+        .envelope-box {
+            position: relative;
+            width: 100%;
+            max-width: 330px;
+            height: 205px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #ff8fa3 0%, #ff758f 100%);
+            border-radius: 18px;
+            box-shadow: 0 16px 35px rgba(255, 117, 143, 0.35);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-box:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #ff5c8a 0%, #ff85a1 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 58%);
+            border-radius: 18px 18px 0 0;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 30;
+        }
+
+        .envelope-box.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #ffb3c6 0%, #ff8fab 100%);
+            clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 18px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: #fff0f5;
+            border: 3px solid #ff4d79;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            box-shadow: 0 6px 15px rgba(89, 13, 34, 0.2);
+            z-index: 40;
+            transition: all 0.4s ease;
+            animation: pulseSeal 2s infinite;
+        }
+
+        @keyframes pulseSeal {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .envelope-box.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.3);
+            pointer-events: none;
+        }
+
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .letter-paper.revealed {
+            max-height: 1400px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            margin-top: 1.75rem;
+        }
+
+        .lined-paper {
+            background-color: #fffcfd;
+            background-image: linear-gradient(to bottom, transparent 95%, #ffe3ec 96%);
+            background-size: 100% 2.15rem;
+            line-height: 2.15rem;
+        }
+
+        /* Kursor berkedip saat efek mesin tik berjalan */
+        .typing-cursor::after {
+            content: '|';
+            color: #ff4d79;
+            font-weight: bold;
+            animation: cursorBlink 0.75s infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* =====================================================================
+           BAGIAN 2: STYLING POLAROID SCRAPBOOK
+           ===================================================================== */
+        .polaroid-card {
+            background: #ffffff;
+            padding: 14px 14px 20px 14px;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(89, 13, 34, 0.12);
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+
+        .polaroid-card:hover {
+            transform: rotate(0deg) scale(1.05) translateY(-6px) !important;
+            box-shadow: 0 20px 38px rgba(255, 117, 143, 0.3);
+            z-index: 15;
+        }
+
+        .washi-tape {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 90px;
+            height: 24px;
+            background: rgba(255, 182, 193, 0.78);
+            border-left: 2px dashed rgba(255, 255, 255, 0.85);
+            border-right: 2px dashed rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            z-index: 10;
+        }
+
+        .washi-tape.mint {
+            background: rgba(189, 236, 214, 0.82);
+            transform: translateX(-50%) rotate(4deg);
+        }
+
+        .washi-tape.lavender {
+            background: rgba(224, 195, 252, 0.82);
+            transform: translateX(-50%) rotate(-4deg);
+        }
+
+        .washi-tape.peach {
+            background: rgba(255, 218, 185, 0.82);
+            transform: translateX(-50%) rotate(3deg);
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Container untuk partikel latar belakang (hati, bunga, kilauan) -->
+    <div id="bg-particles-container" aria-hidden="true"></div>
+
+    <!-- =========================================================================
+         TAHAP 1: LAYAR SAMBUTAN FULLSCREEN (WELCOME SCREEN)
+         Tampil pertama kali saat halaman dibuka. Bagian utama tersembunyi dulu.
+         ========================================================================= -->
+    <section id="welcome-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative z-20 transition-all duration-700">
+        <div id="welcome-card" class="glass-card animate-pop-in w-full max-w-md rounded-[2.2rem] p-7 sm:p-10 text-center">
+            
+            <!-- Badge Kecil di Atas -->
+            <div class="inline-flex items-center gap-1.5 bg-pink-100/90 border border-pink-200 text-pink-600 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-5 shadow-sm">
+                <span>🌸</span>
+                <span>for Ruruuuuuww💖✨</span>
+                <span>🌸</span>
+            </div>
+
+            <!-- Ilustrasi Karakter Kucing Putih Pink Menggemaskan (SVG Animasi) -->
+            <div class="animate-float mx-auto w-32 h-28 sm:w-36 sm:h-32 mb-3 flex items-center justify-center cursor-pointer" onclick="petCat(event)" title="Elus aku!">
+                <svg viewBox="0 0 200 175" class="w-full h-full drop-shadow-md">
+                    <!-- Telinga Kiri & Kanan -->
+                    <path d="M45 75 L35 22 C33 15, 42 12, 48 17 L82 48 Z" fill="#ffffff" stroke="#ff8fab" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M48 64 L42 30 L70 50 Z" fill="#ffc2d4"/>
+                    <path d="M155 75 L165 22 C167 15, 158 12, 152 17 L118 48 Z" fill="#ffffff" stroke="#ff8fab" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M152 64 L158 30 L130 50 Z" fill="#ffc2d4"/>
+                    
+                    <!-- Kepala Kucing -->
+                    <ellipse cx="100" cy="95" rx="68" ry="56" fill="#ffffff" stroke="#ff8fab" stroke-width="5"/>
+                    
+                    <!-- Hati Kecil di Atas Kepala -->
+                    <path d="M100 32 C100 26, 91 23, 88 29 C85 35, 100 44, 100 44 C100 44, 115 35, 112 29 C109 23, 100 26, 100 32 Z" fill="#ff4d79"/>
+
+                    <!-- Mata Kiri & Kanan -->
+                    <g class="cat-eye">
+                        <ellipse cx="73" cy="92" rx="7.5" ry="9.5" fill="#4a353b"/>
+                        <circle cx="70" cy="88" r="3" fill="#ffffff"/>
+                        <circle cx="75" cy="94" r="1.5" fill="#ffffff"/>
+                    </g>
+                    <g class="cat-eye">
+                        <ellipse cx="127" cy="92" rx="7.5" ry="9.5" fill="#4a353b"/>
+                        <circle cx="124" cy="88" r="3" fill="#ffffff"/>
+                        <circle cx="129" cy="94" r="1.5" fill="#ffffff"/>
+                    </g>
+
+                    <!-- Pipi Merona -->
+                    <ellipse cx="56" cy="105" rx="11" ry="6.5" fill="#ff8fab" class="cat-blush"/>
+                    <ellipse cx="144" cy="105" rx="11" ry="6.5" fill="#ff8fab" class="cat-blush"/>
+
+                    <!-- Hidung & Mulut Lucu (:3) -->
+                    <ellipse cx="100" cy="102" rx="5" ry="3.5" fill="#ff7597"/>
+                    <path d="M88 109 Q94 116 100 109 Q106 116 112 109" fill="none" stroke="#4a353b" stroke-width="3.5" stroke-linecap="round"/>
+
+                    <!-- Kumis -->
+                    <line x1="25" y1="95" x2="43" y2="98" stroke="#ff8fab" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="27" y1="107" x2="44" y2="106" stroke="#ff8fab" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="175" y1="95" x2="157" y2="98" stroke="#ff8fab" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="173" y1="107" x2="156" y2="106" stroke="#ff8fab" stroke-width="3.5" stroke-linecap="round"/>
+
+                    <!-- Tangan Mungil Memegang Hati -->
+                    <path d="M72 145 C72 132, 88 132, 88 145" fill="#ffffff" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M112 145 C112 132, 128 132, 128 145" fill="#ffffff" stroke="#ff8fab" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M100 136 C100 128, 88 124, 84 132 C80 140, 100 153, 100 153 C100 153, 120 140, 116 132 C112 124, 100 128, 100 136 Z" fill="#ff4d79"/>
+                </svg>
+            </div>
+
+            <!-- Judul Utama -->
+            <h1 class="font-cute text-4xl sm:text-5xl font-bold text-pink-600 tracking-tight mb-3 drop-shadow-sm">
+                Halo Ruruuuuuww💖✨
+            </h1>
+
+            <!-- Pesan Sambutan Singkat & Hangat -->
+            <p class="text-rose-900/85 text-base sm:text-lg font-semibold leading-relaxed mb-8 px-2">
+                Aku punya sesuatu yang spesial buat kamu hari ini.
+                Selamat ulang tahun ya 🥰🌷
+            </p>
+
+            <!-- Tombol Utama untuk Membuka Konten Kejutan -->
+            <button onclick="openMainSurprise(event)" class="btn-cute w-full sm:w-auto px-8 py-4 rounded-full text-white font-cute font-semibold text-lg sm:text-xl tracking-wide inline-flex items-center justify-center gap-2.5 cursor-pointer">
+                <span>Lanjut Part 2 ✨</span>
+            </button>
+
+            <!-- Footer Kecil -->
+            <div class="mt-8 pt-4 border-t border-pink-200/60 flex items-center justify-center gap-2 text-xs font-semibold text-pink-400">
+                <span>Dibuat Khusus untuk Aurara Windy Nabila</span>
+                <span class="animate-pulse text-sm">💕</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         TAHAP 2: HALAMAN UTAMA KEJUTAN (MAIN SURPRISE CONTENT)
+         Tersembunyi (hidden) di awal, muncul mulus setelah tombol 'Buka Kejutan ✨' diklik
+         ========================================================================= -->
+    <div id="main-surprise-content" class="hidden relative z-10 pb-24">
+
+        <!-- Navbar Mengambang (Sticky Glassmorphism) di Bagian Atas -->
+        <header class="sticky top-3 z-40 px-4 max-w-3xl mx-auto pt-3">
+            <nav class="glass-card rounded-full px-3 py-2 flex items-center justify-between gap-1 sm:gap-2 shadow-md">
+                <!-- Tombol Kembali ke Layar Sambutan -->
+                <button onclick="backToWelcomeScreen()" class="inline-flex items-center gap-1.5 bg-pink-100 hover:bg-pink-200 text-[#590d22] font-cute text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full transition cursor-pointer" title="Kembali ke layar sambutan">
+                    <span>🐱</span>
+                    <span class="hidden sm:inline">Sambutan</span>
+                </button>
+
+                <!-- Navigasi Cepat ke 3 Bagian Utama -->
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <a href="#bagian-surat" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#590d22] hover:bg-pink-100/90 transition whitespace-nowrap">💌 Surat Cinta</a>
+                    <a href="#bagian-galeri" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#590d22] hover:bg-pink-100/90 transition whitespace-nowrap">📸 Kenangan</a>
+                    <a href="#bagian-kuis" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#590d22] hover:bg-pink-100/90 transition whitespace-nowrap">🎯 Kuis Kita</a>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Kontainer 3 Bagian Utama -->
+        <main class="max-w-3xl mx-auto px-4 sm:px-6 pt-8 space-y-12">
+
+            <!-- Header Pembuka Konten Kejutan -->
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center gap-1.5 bg-white/85 border border-pink-200 text-[#ff4d79] text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">
+                    <span>🎀</span>
+                    <span>Selamat ulang tahun ya cantikkkkk</span>
+                    <span>🎀</span>
+                </div>
+                <h2 class="font-cute text-3xl sm:text-5xl font-bold text-[#590d22] drop-shadow-sm">
+                    Welcome To Pink Arc💖
+                </h2>
+                <p class="text-sm sm:text-base font-semibold text-[#590d22]/80 max-w-md mx-auto">
+                    Scroll ke bawah ya cantikkkkk🥰
+                </p>
+            </div>
+
+            <!-- =================================================================
+                 BAGIAN 1: SURAT CINTA INTERAKTIF (AMPLOP DIGITAL + TYPEWRITER)
+                 ================================================================= -->
+            <section id="bagian-surat" class="glass-card rounded-[2rem] p-6 sm:p-9 text-center scroll-mt-20">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#ff4d79] bg-pink-100 px-3 py-1 rounded-full">Bagian 1 • secret message</span>
+                    <h3 class="font-cute text-2xl sm:text-3xl font-bold text-[#590d22] mt-2">HBD Ruruuuuuww💖✨ 💌</h3>
+                    <p id="envelope-hint" class="text-xs sm:text-sm font-semibold text-[#590d22]/75 mt-1">
+                        Klik hati amplop pink ya! 👇
+                    </p>
+                </div>
+
+                <!-- Amplop Pink dengan Segel Hati -->
+                <div class="envelope-wrapper py-2">
+                    <div id="love-envelope" class="envelope-box" onclick="toggleEnvelope(event)" role="button" tabindex="0" aria-label="Buka amplop surat cinta">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-pocket"></div>
+                        <div class="heart-seal" title="Klik untuk membuka!">💖</div>
+                    </div>
+                </div>
+
+                <!-- Kertas Surat yang Muncul dengan Efek Mesin Tik -->
+                <div id="letter-content" class="letter-paper text-left">
+                    <div class="lined-paper rounded-2xl border-2 border-pink-200 p-6 sm:p-8 shadow-inner relative">
+                        <div class="flex items-center justify-between border-b border-pink-200 pb-3 mb-4">
+                            <!-- Sapaan pembuka surat ini otomatis diisi dari variabel LETTER_GREETING di dalam <script> -->
+                            <span id="letter-greeting-text" class="font-handwriting text-3xl sm:text-4xl text-[#ff4d79]">Untuk Sayangku, Ruruuuw💕</span>
+                            <span class="text-2xl">🌷</span>
+                        </div>
+
+                        <!-- Area Teks Surat yang Diketik Otomatis oleh JavaScript (lihat variabel LOVE_LETTER_TEXT di <script>) -->
+                        <div id="typewriter-letter-body" class="min-h-[160px] text-sm sm:text-base font-semibold text-[#590d22]/90 whitespace-pre-line"></div>
+
+                        <div class="mt-6 pt-3 flex items-center justify-between">
+                            <button onclick="toggleEnvelope(event)" class="text-xs font-bold text-[#ff4d79] hover:underline cursor-pointer">
+                                Tutup Amplop ✉️
+                            </button>
+                            <div class="text-right">
+                                <p class="text-xs text-[#590d22]/60 font-bold">from someone who loves you,</p>
+                                <!-- Nama/penutup surat ini otomatis diisi dari variabel LETTER_SIGN_OFF di dalam <script> -->
+                                <p id="letter-sign-off-text" class="font-handwriting text-2xl text-[#590d22] mt-0.5">yuwana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 BAGIAN 2: GALERI KENANGAN / POLAROID SCRAPBOOK (4 FOTO)
+                 ================================================================= -->
+            <section id="bagian-galeri" class="glass-card rounded-[2rem] p-6 sm:p-9 scroll-mt-20">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#ff4d79] bg-pink-100 px-3 py-1 rounded-full">Bagian 2 • sweet memories</span>
+                    <h3 class="font-cute text-2xl sm:text-3xl font-bold text-[#590d22] mt-2">Kenangan Kita 📸</h3>
+                    <p class="text-xs sm:text-sm font-semibold text-[#590d22]/75 mt-1">
+                        Momen-momen favorit 🥰
+                    </p>
+                </div>
+
+                <!-- Grid 4 Kartu Polaroid (2 kolom di tablet/desktop, 1 kolom di HP kecil) -->
+                <!-- =============================================================== -->
+                <!-- PETUNJUK EDIT FOTO POLAROID:                                    -->
+                <!-- Untuk mengganti ilustrasi contoh dengan foto asli kalian:       -->
+                <!-- 1. Siapkan file foto (misal: foto1.jpg) di folder yang sama,    -->
+                <!--    atau gunakan link URL foto online.                           -->
+                <!-- 2. Hapus tag <svg>...</svg> di dalam kotak 'aspect-square',     -->
+                <!--    lalu ganti dengan tag <img> berikut:                         -->
+                <!--    <img src="foto1.jpg" alt="Kenangan 1" class="w-full h-full object-cover"> -->
+                <!-- 3. Ubah teks tulisan tangan di bawah foto sesuai keinginanmu.   -->
+                <!-- =============================================================== -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 px-2 sm:px-4">
+
+                    <!-- POLAROID 1 -->
+                    <div class="polaroid-card -rotate-2">
+                        <div class="washi-tape"></div>
+                        <div class="aspect-square rounded-lg overflow-hidden bg-pink-100 flex items-center justify-center border border-pink-100">
+                            <!-- Ilustrasi Contoh 1 (Ganti dengan <img src="foto1.jpg" ...> jika ingin pakai foto asli) -->
+                            <img
+                            src="https://drive.google.com/thumbnail?id=1zx01zlhUwacXSHPIdPfyZVtNjYNgdi2S&sz=w1000"
+                            alt="first meet"
+                            class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <p class="font-handwriting text-2xl text-center text-[#590d22] mt-3">
+                            first meet🌸
+                        </p>
+                        <p class="text-xs text-center font-bold text-[#ff4d79]">jojor ga espek kenal belio</p>
+                    </div>
+
+                    <!-- POLAROID 2 -->
+                    <div class="polaroid-card rotate-2">
+                        <div class="washi-tape mint"></div>
+                        <div class="aspect-square rounded-lg overflow-hidden bg-pink-50 flex items-center justify-center border border-pink-100">
+                            <!-- Ilustrasi Contoh 2 -->
+                            <img
+                            src="https://drive.google.com/thumbnail?id=13dkTi_3P-ksVAUhmz4czkqcMsAVNZhFA&sz=w1000"
+                            alt="first meet"
+                            class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <p class="font-handwriting text-2xl text-center text-[#590d22] mt-3">
+                            pov: ini mau kemana di kediri kala itu!✨
+                        </p>
+                        <p class="text-xs text-center font-bold text-[#ff4d79]">tukaran perkoro gorengan nde gacoan:v </p>
+                    </div>
+
+                    <!-- POLAROID 3 -->
+                    <div class="polaroid-card rotate-1">
+                        <div class="washi-tape lavender"></div>
+                        <div class="aspect-square rounded-lg overflow-hidden bg-pink-100 flex items-center justify-center border border-pink-100">
+                            <!-- Ilustrasi Contoh 3 -->
+                            <img
+                            src="https://drive.google.com/thumbnail?id=1_xXDNWid1HRQUs0Oz3ZvC8JxiijLpld-&sz=w1000"
+                            alt="first meet"
+                            class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <p class="font-handwriting text-2xl text-center text-[#590d22] mt-3">
+                            bocillllllllll🌷
+                        </p>
+                        <p class="text-xs text-center font-bold text-[#ff4d79]">bekla mole beklaaaaaa</p>
+                    </div>
+
+                    <!-- POLAROID 4 -->
+                    <div class="polaroid-card -rotate-2">
+                        <div class="washi-tape peach"></div>
+                        <div class="aspect-square rounded-lg overflow-hidden bg-rose-100 flex items-center justify-center border border-pink-100">
+                            <!-- Ilustrasi Contoh 4 (Kucing & Surat Cinta) -->
+                            <img
+                            src="https://drive.google.com/thumbnail?id=1CzBj53qWVssV3USOj6VlJfRzGoJ1iFiy&sz=w1000"
+                            alt="first meet"
+                            class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <p class="font-handwriting text-2xl text-center text-[#590d22] mt-3">
+                            tutor senyummmmm 😭
+                        </p>
+                        <p class="text-xs text-center font-bold text-[#ff4d79]">aku gak nangis aku ngantokkkkkk</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 BAGIAN 3: KUIS MINI TENTANG KITA
+                 ================================================================= -->
+            <section id="bagian-kuis" class="glass-card rounded-[2rem] p-6 sm:p-9 scroll-mt-20">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#ff4d79] bg-pink-100 px-3 py-1 rounded-full">Bagian 3 • Quis</span>
+                    <h3 class="font-cute text-2xl sm:text-3xl font-bold text-[#590d22] mt-2">kuis duluuuu</h3>
+                    <p class="text-xs sm:text-sm font-semibold text-[#590d22]/75 mt-1">
+                        Jawab 3 pertanyaan ini 🥰
+                    </p>
+                </div>
+
+                <!-- Wadah Kuis Interaktif -->
+                <div id="quiz-container" class="max-w-lg mx-auto bg-white/85 rounded-2xl border-2 border-pink-200 p-5 sm:p-7 shadow-sm">
+                    <div class="flex items-center justify-between text-xs font-bold text-[#ff4d79] mb-3">
+                        <span id="quiz-step-label">Pertanyaan 1 dari 3</span>
+                        <span id="quiz-score-label">Skor: 0 💖</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-pink-100 rounded-full overflow-hidden mb-5">
+                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-[#ff8fa3] to-[#ff4d79] rounded-full transition-all duration-500" style="width: 33.33%"></div>
+                    </div>
+
+                    <h4 id="quiz-question" class="font-cute text-lg sm:text-xl font-bold text-[#590d22] mb-4">
+                        Memuat pertanyaan...
+                    </h4>
+
+                    <div id="quiz-options" class="space-y-2.5"></div>
+
+                    <div id="quiz-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold text-center transition-all"></div>
+                </div>
+
+                <!-- Layar Hasil Akhir Kuis & Pesan Spesial -->
+                <div id="quiz-result" class="hidden max-w-lg mx-auto mt-4 bg-gradient-to-br from-pink-100 via-rose-50 to-white rounded-2xl border-2 border-[#ff4d79] p-6 text-center shadow-md">
+                    <div class="text-4xl mb-2 animate-bounce">🏆💖✨</div>
+                    <h4 class="font-cute text-2xl font-bold text-[#590d22]">Yeay! Kuis Selesai!</h4>
+                    <p id="final-score-text" class="text-sm font-bold text-[#ff4d79] mt-1 mb-4"></p>
+                    
+                    <div class="bg-white/95 rounded-xl p-4 border border-pink-200 text-sm sm:text-base font-semibold text-[#590d22] leading-relaxed">
+                        <!-- =========================================================== -->
+                        <!-- PETUNJUK EDIT: Ubah pesan hadiah setelah kuis di bawah ini  -->
+                        <!-- =========================================================== -->
+                        "screnshoot skornya ya !. I love you! 💕"
+                    </div>
+
+                    <button onclick="resetQuiz()" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#ff4d79] hover:text-[#590d22] transition cursor-pointer">
+                        <span>🔄</span>
+                        <span>Mainkan Kuis Lagi</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Footer Halaman Utama -->
+            <footer class="text-center pt-4 space-y-4">
+                <button onclick="backToWelcomeScreen()" class="inline-flex items-center gap-2 bg-white/85 hover:bg-white text-[#590d22] border-2 border-pink-200 font-cute font-semibold text-sm sm:text-base px-6 py-3 rounded-full shadow-sm transition hover:-translate-y-0.5 cursor-pointer">
+                    <span>🐱</span>
+                    <span>Lihat Layar Sambutan Lagi</span>
+                </button>
+                <p class="text-xs font-bold text-[#590d22]/60">
+                    Dibuat dengan sepenuh hati hanya untukmu 💖✨
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // =========================================================================
+        // PENGATURAN KONTEN YANG BISA KAMU EDIT LANGSUNG DI KODE
+        // =========================================================================
+
+        // ================================================================
+        // EDIT SURAT SECARA MANUAL DI BAGIAN INI
+        // Kamu cukup mengubah teks di antara tanda kutip/backtick.
+        // Tidak perlu mengubah bagian HTML atau fungsi JavaScript lainnya.
+        // ================================================================
+
+        // 1A. SAPAAN PEMBUKA SURAT
+        const LETTER_GREETING = "Untuk Ruruuuw💕";
+
+        // 1B. ISI SURAT
+        // Ketik atau ganti isi surat di antara tanda `...` di bawah ini.
+        // Tekan Enter untuk membuat paragraf/baris baru.
+        // Surat akan tampil otomatis saat amplop dibuka.
+        const LOVE_LETTER_TEXT = `hello sweetie!!, Thank you, Ruru. Im so happy to have gotten to know you! I hope youre always happy and that everything you wish for comes true.keep remembering me! >.<
+         Keep your spirits up as you go about your days, Ruru good luck with work and your studies, and try not to get angry too easily
+         Thanks for being a part of my life (please dont think Im being cheesy). Thanks for understanding me (even if Im a bit too proud to show it). You probably already know that, after my mother, youre the person who makes me feel truly loved. :)
+         I hope all your wishes come true, beautiful. Please, always stay the little kid you are in my eyes. >.<Thats all from Ruru.
+         This is just a small fraction of the love I have for you the only part Im able to put into words.! 🥰✨`;
+
+        // 1C. PENUTUP / NAMA PENGIRIM SURAT
+        const LETTER_SIGN_OFF = "Yuwanacuuuu💖";
+
+        // 2. PERTANYAAN KUIS MINI TENTANG KITA (Edit soal, pilihan, & respon lucu di sini)
+        const QUIZ_DATA = [
+            {
+                question: "coba piih satu! 🤔✨",
+                options: [
+                    "Nonton drakor",
+                    "baca buku",
+                    "turuuuu"
+                ],
+                correctIndex: 1,
+                correctMsg: "pinterrr ee ya allahh🥰",
+                wrongMsg: "kok isokkk😆💕"
+            },
+            {
+                question: "kelihatan umur berapa aku 🌸",
+                options: [
+                    "20",
+                    "23",
+                    "25"
+                ],
+                correctIndex: 0,
+                correctMsg: "masyaallahhh💖",
+                wrongMsg: "WAJURR EEEE_-"
+            },
+            {
+                question: "What is it that you most want to do with me?",
+                options: [
+                    "ke pantai",
+                    "nonton",
+                    "muncak"
+                ],
+                correctIndex: 2,
+                correctMsg: "oke baikkk",
+                wrongMsg: ""
+            }
+        ];
+
+        // =========================================================================
+        // SISTEM EFEK SUARA GEMAS (WEB AUDIO API - TANPA FILE EKSTERNAL)
+        // =========================================================================
+        let audioCtx = null;
+
+        function playCuteChime(type = 'celebrate') {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const notes = type === 'celebrate'
+                    ? [523.25, 659.25, 783.99, 1046.50] // C5 - E5 - G5 - C6 (Meriah & Imut)
+                    : [659.25, 880.00];                  // E5 - A5 (Pop Lembut)
+
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.07 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.38);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now + idx * 0.07);
+                    osc.stop(now + idx * 0.07 + 0.39);
+                });
+            } catch (err) {
+                // Abaikan jika browser membatasi audio otomatis
+            }
+        }
+
+        // =========================================================================
+        // PARTIKEL LATAR BELAKANG & KONFETI EMOJI MANIS
+        // =========================================================================
+        const cuteEmojis = ['💖', '✨', '🌸', '🎀', '🐱', '💕', '🌷', '🥰'];
+
+        function spawnBackgroundParticle() {
+            const container = document.getElementById('bg-particles-container');
+            if (!container) return;
+
+            const particle = document.createElement('div');
+            particle.className = 'bg-particle';
+            particle.textContent = cuteEmojis[Math.floor(Math.random() * cuteEmojis.length)];
+
+            const leftPos = Math.random() * 100;
+            const size = 14 + Math.random() * 18;
+            const duration = 6.5 + Math.random() * 6.5;
+
+            particle.style.left = `${leftPos}vw`;
+            particle.style.fontSize = `${size}px`;
+            particle.style.animationDuration = `${duration}s`;
+
+            container.appendChild(particle);
+            setTimeout(() => particle.remove(), duration * 1000);
+        }
+
+        function createConfettiBurst(originX, originY) {
+            const x = originX || window.innerWidth / 2;
+            const y = originY || window.innerHeight / 2;
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const el = document.createElement('div');
+                el.className = 'burst-particle';
+                el.textContent = cuteEmojis[Math.floor(Math.random() * cuteEmojis.length)];
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+
+                const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.45;
+                const velocity = 90 + Math.random() * 175;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 40;
+                const rot = (Math.random() - 0.5) * 520;
+
+                el.style.setProperty('--tx', `${tx}px`);
+                el.style.setProperty('--ty', `${ty}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1350);
+            }
+        }
+
+        // =========================================================================
+        // TRANSISI ANTARA LAYAR SAMBUTAN & KONTEN UTAMA (SPA)
+        // =========================================================================
+        function petCat(event) {
+            playCuteChime('pop');
+            if (event && event.clientX) {
+                createConfettiBurst(event.clientX, event.clientY);
+            }
+            const card = document.getElementById('welcome-card');
+            card.classList.remove('animate-wiggle');
+            void card.offsetWidth;
+            card.classList.add('animate-wiggle');
+        }
+
+        function openMainSurprise(event) {
+            playCuteChime('celebrate');
+
+            if (event && event.clientX) {
+                createConfettiBurst(event.clientX, event.clientY);
+            } else {
+                createConfettiBurst();
+            }
+
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const mainContent = document.getElementById('main-surprise-content');
+
+            // Animasi fade out & slide up untuk layar sambutan
+            welcomeScreen.classList.add('welcome-exit');
+
+            setTimeout(() => {
+                welcomeScreen.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                mainContent.classList.add('main-enter');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 600);
+        }
+
+        function backToWelcomeScreen() {
+            playCuteChime('pop');
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const mainContent = document.getElementById('main-surprise-content');
+
+            mainContent.classList.add('hidden');
+            mainContent.classList.remove('main-enter');
+
+            welcomeScreen.classList.remove('hidden');
+            // Sedikit jeda agar transisi masuk berjalan mulus
+            requestAnimationFrame(() => {
+                welcomeScreen.classList.remove('welcome-exit');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // BAGIAN 1: AMPLOP DIGITAL & EFEK MESIN TIK (TYPEWRITER)
+        // =========================================================================
+        let isEnvelopeOpen = false;
+        let typingTimer = null;
+
+        function applyLetterHeaderAndSignOff() {
+            const greetingEl = document.getElementById('letter-greeting-text');
+            const signOffEl = document.getElementById('letter-sign-off-text');
+            if (greetingEl) greetingEl.textContent = LETTER_GREETING;
+            if (signOffEl) signOffEl.textContent = LETTER_SIGN_OFF;
+        }
+
+        function startTypewriterEffect() {
+            const target = document.getElementById('typewriter-letter-body');
+            if (!target) return;
+
+            clearInterval(typingTimer);
+            target.textContent = '';
+            target.classList.add('typing-cursor');
+
+            let index = 0;
+            typingTimer = setInterval(() => {
+                if (index < LOVE_LETTER_TEXT.length) {
+                    target.textContent += LOVE_LETTER_TEXT.charAt(index);
+                    index++;
+                } else {
+                    clearInterval(typingTimer);
+                    target.classList.remove('typing-cursor');
+                }
+            }, 26); // Kecepatan ketik (milidetik per huruf)
+        }
+
+        function toggleEnvelope(event) {
+            const envelope = document.getElementById('love-envelope');
+            const letter = document.getElementById('letter-content');
+            const hint = document.getElementById('envelope-hint');
+
+            isEnvelopeOpen = !isEnvelopeOpen;
+
+            if (isEnvelopeOpen) {
+                applyLetterHeaderAndSignOff();
+                envelope.classList.add('open');
+                letter.classList.add('revealed');
+                hint.textContent = 'Suratnya sudah terbuka! Baca pelan-pelan ya cantik 🥰';
+                playCuteChime('celebrate');
+                if (event && event.clientX) {
+                    createConfettiBurst(event.clientX, event.clientY);
+                } else {
+                    createConfettiBurst();
+                }
+                // Mulai efek mesin tik setelah kertas surat terbuka
+                setTimeout(startTypewriterEffect, 350);
+            } else {
+                envelope.classList.remove('open');
+                letter.classList.remove('revealed');
+                hint.textContent = 'Klik segel hati di tengah amplop pink ini untuk membuka suratnya ya! 👇';
+                clearInterval(typingTimer);
+                playCuteChime('pop');
+            }
+        }
+
+        // =========================================================================
+        // BAGIAN 3: LOGIKA KUIS MINI TENTANG KITA
+        // =========================================================================
+        let currentQuestionIdx = 0;
+        let quizScore = 0;
+        let isAnswering = false;
+
+        function renderQuizQuestion() {
+            const q = QUIZ_DATA[currentQuestionIdx];
+            document.getElementById('quiz-step-label').textContent = `Pertanyaan ${currentQuestionIdx + 1} dari ${QUIZ_DATA.length}`;
+            document.getElementById('quiz-score-label').textContent = `Skor: ${quizScore} 💖`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIdx + 1) / QUIZ_DATA.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            const feedbackBox = document.getElementById('quiz-feedback');
+            optionsContainer.innerHTML = '';
+            feedbackBox.classList.add('hidden');
+            isAnswering = false;
+
+            q.options.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left px-4 py-3.5 rounded-xl border-2 border-pink-200 bg-pink-50/65 hover:bg-pink-100 hover:border-[#ff4d79] font-bold text-xs sm:text-sm text-[#590d22] transition flex items-center justify-between cursor-pointer';
+                btn.innerHTML = `<span>${optText}</span><span class="text-pink-400">➜</span>`;
+                btn.onclick = (e) => handleQuizAnswer(index, btn, e);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIndex, btnElement, event) {
+            if (isAnswering) return;
+            isAnswering = true;
+
+            const q = QUIZ_DATA[currentQuestionIdx];
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            if (isCorrect) {
+                quizScore += 100;
+                btnElement.classList.remove('border-pink-200', 'bg-pink-50/65');
+                btnElement.classList.add('border-green-400', 'bg-green-100', 'text-green-900');
+                feedbackBox.textContent = q.correctMsg;
+                feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold text-center bg-green-100 text-green-800 border border-green-300';
+                playCuteChime('celebrate');
+                if (event && event.clientX) createConfettiBurst(event.clientX, event.clientY);
+            } else {
+                btnElement.classList.remove('border-pink-200', 'bg-pink-50/65');
+                btnElement.classList.add('border-rose-400', 'bg-rose-100', 'text-rose-900');
+                feedbackBox.textContent = q.wrongMsg;
+                feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-bold text-center bg-rose-100 text-rose-800 border border-rose-300';
+                playCuteChime('pop');
+            }
+
+            document.getElementById('quiz-score-label').textContent = `Skor: ${quizScore} 💖`;
+
+            setTimeout(() => {
+                currentQuestionIdx++;
+                if (currentQuestionIdx < QUIZ_DATA.length) {
+                    renderQuizQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }, 1700);
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+            document.getElementById('final-score-text').textContent = `Total Skor: ${quizScore} / ${QUIZ_DATA.length * 100} 💖`;
+            playCuteChime('celebrate');
+            createConfettiBurst();
+        }
+
+        function resetQuiz() {
+            currentQuestionIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuizQuestion();
+            playCuteChime('pop');
+        }
+
+        // =========================================================================
+        // INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+        // =========================================================================
+        window.onload = function() {
+            applyLetterHeaderAndSignOff();
+            renderQuizQuestion();
+
+            for (let i = 0; i < 8; i++) {
+                setTimeout(spawnBackgroundParticle, i * 350);
+            }
+            setInterval(spawnBackgroundParticle, 650);
+        };
+    </script>
+</body>
+</html>
